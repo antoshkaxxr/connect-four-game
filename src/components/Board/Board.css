@@ -1,0 +1,76 @@
+.board {
+    display: inline-block;
+    background: linear-gradient(200deg, #1d4ed8, #2563eb);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow:
+        inset 0 6px 18px rgba(255,255,255,0.08),
+        inset 0 -10px 20px rgba(0,0,0,0.35),
+        0 14px 36px rgba(0,0,0,0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+.board::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(200deg, #1d4ed8, #2563eb);
+    pointer-events: none;
+    z-index: 8;
+    -webkit-mask-image: radial-gradient(circle 25px at 35px 35px, transparent 26px, white 27px);
+    mask-image: radial-gradient(circle 25px at 35px 35px, transparent 26px, white 27px);
+    -webkit-mask-size: 70px 70px;
+    mask-size: 70px 70px;
+    -webkit-mask-position: 15px 15px;
+    mask-position: 15px 15px;
+    -webkit-mask-repeat: repeat;
+    mask-repeat: repeat;
+}
+
+.board-row {
+    display: flex;
+}
+
+.falling-disc {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    transform: translateY(calc(-1 * (var(--drop-distance) + var(--start-offset, 0px))));
+    animation-name: drop-smooth;
+    animation-timing-function: cubic-bezier(0.34, 0.8, 0.4, 1);
+    animation-fill-mode: forwards;
+    will-change: transform;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.falling-disc.player-1 {
+    background: radial-gradient(circle at 30% 30%, #ff5252, #d32f2f);
+    box-shadow: inset 0 8px 16px rgba(255,255,255,0.16), inset 0 -8px 16px rgba(0, 0, 0, 0.35);
+}
+
+.falling-disc.player-2 {
+    background: radial-gradient(circle at 30% 30%, #ffeb3b, #fbc02d);
+    box-shadow: inset 0 8px 16px rgba(255,255,255,0.16), inset 0 -8px 16px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 600px) {
+    /* Align mask holes with 40px cells + 10px gap => 50px grid step */
+    .board::after {
+        -webkit-mask-image: radial-gradient(circle 15px at 25px 25px, transparent 16px, white 17px);
+        mask-image: radial-gradient(circle 15px at 25px 25px, transparent 16px, white 17px);
+        -webkit-mask-size: 50px 50px;
+        mask-size: 50px 50px;
+        -webkit-mask-position: 15px 15px;
+        mask-position: 15px 15px;
+    }
+
+    /* Match falling disc size to smaller cells */
+    .falling-disc {
+        width: 30px;
+        height: 30px;
+    }
+}

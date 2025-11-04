@@ -1,0 +1,22 @@
+.game {
+    width: min(100%, 980px);
+    margin: 0 auto;
+    background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 28px 28px 24px;
+    backdrop-filter: blur(10px);
+}
+
+.game > h1 {
+    margin: 0 0 18px;
+    font-size: clamp(1.6rem, 2.8vw + 1rem, 2.2rem);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    background: linear-gradient(90deg, #ffffff, #b3c1ff 70%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}

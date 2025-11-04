@@ -1,73 +1,52 @@
-# React + TypeScript + Vite
+# 4 в ряд
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Как запустить
 
-Currently, two official plugins are available:
+- Требования: Node.js 20.19+ или 22.12+ и npm (версии 21.x несовместимы с Vite 7).
+- Установка зависимостей:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```powershell
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- Запуск в режиме разработки (Vite):
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```powershell
+npm run dev
 ```
+
+- Сборка продакшен-версии и локальный предпросмотр:
+
+```powershell
+npm run build
+npm run preview
+```
+
+По умолчанию приложение доступно на http://localhost:5173.
+
+## На что обратить внимание при ревью (сильные стороны)
+
+- Архитектура и типы
+	- Чёткое разделение ответственности: чистая игровая логика в `src/utils/gameLogic.ts`, UI — в компонентах (`Board`, `Cell`, `Game`, `Status`, `GameModeSelector`).
+	- Строгая типизация (`src/types/game.ts`): явные типы для состояния игры, игрока, позиции и т.п.
+
+- AI и алгоритмы
+	- Три уровня сложности: `easy` (рандом), `medium` (выигрыш/блок + приоритет центра), `hard` — минимакс с альфа‑бета отсечением, оценкой "окон" из 4 и смещением к центру. См. `src/utils/ai.ts` (`minimax`, `evaluateBoard`, `evaluateWindow`).
+	- Ранние эвристики (моментальная победа/блок) и упорядочивание ходов по «качеству» колонок для ускорения перебора.
+	- Fail‑safe: проверка доступности выбранного столбца и резервный ход при ошибке.
+
+- UX и надёжность
+	- Undo/Redo через стек снимков состояния (без мутирования), подсветка последнего хода и обработчик окончания анимации падения фишки.
+	- Персистентность: сохранение прогресса и счёта в `localStorage` с безопасным парсингом и миграцией (защита от битых данных).
+	- Контроль гонок с ИИ: флаги `isAIThinking` и `skipNextAI`, запрет хода пользователя во время хода ИИ.
+
+- Адаптивность
+	- При небольшой ширине экрана корректно масштабируются ячейки/фишки и маска отверстий; координаты анимации падения синхронизированы с уменьшенной сеткой, чтобы лунки не "съезжали" и не накладывались друг на друга.
+
+## Скрипты
+
+- `npm run dev` — дев‑сервер.
+- `npm run build` — сборка (TypeScript + Vite).
+- `npm run preview` — локальный предпросмотр собранной версии.
+- `npm run lint` — линтинг.
+
